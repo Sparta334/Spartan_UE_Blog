@@ -22,7 +22,7 @@ Haruse, a young kunoichi, sneaks out of her ninja village for the first time. Wh
 | --- | --- |
 | Genre | Action, adventure (third-person 3D hack and slash) |
 | Developer | HyperLuckyRabbit |
-| Publisher | Mango Party |
+| Publisher | Mango Party ([Steam](https://store.steampowered.com/developer/MangoParty) · [Instagram](https://www.instagram.com/mangoparty_games/) · [X](https://x.com/MangoParty_chan) · [Portaly](https://portaly.cc/mangoparty)) |
 | Platform | Windows (Steam), full controller support |
 | Languages | Traditional Chinese, Simplified Chinese, English, Japanese, Korean (full Japanese voice) |
 | Planned release | Q2 2027 |

@@ -22,7 +22,7 @@ Steam 頁面已上線，可以加入願望清單，也能透過 Playtest 試玩�
 | --- | --- |
 | 類型 | 動作、冒險（第三人稱 3D 砍殺） |
 | 開發商 | HyperLuckyRabbit |
-| 發行商 | 芒果派對 Mango Party |
+| 發行商 | 芒果派對 Mango Party（[Steam](https://store.steampowered.com/developer/MangoParty) · [Instagram](https://www.instagram.com/mangoparty_games/) · [X](https://x.com/MangoParty_chan) · [Portaly](https://portaly.cc/mangoparty)） |
 | 平台 | Windows（Steam），完整支援控制器 |
 | 語言 | 繁體中文、簡體中文、英文、日文、韓文（日文全語音） |
 | 預計推出 | 2027 年第 2 季 |
