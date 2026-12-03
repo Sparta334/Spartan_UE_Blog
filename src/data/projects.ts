@@ -25,6 +25,30 @@ export interface Project {
 // 有介紹頁的專案：在 src/content/projects/<id>/index.md 寫內容，卡片會自動出現「專案介紹」按鈕
 export const projectsData: Project[] = [
 	{
+		id: "salvebringer-ninja",
+		title: byLang({
+			zh_TW: "極癒忍傳 / SalvebringerNinja",
+			en: "Salvebringer Ninjas",
+		}),
+		description: byLang({
+			zh_TW:
+				"日式和風輕無雙 ARPG，玩法風格類似《閃亂神樂》系列，有爽快的雜兵戰，也有些許強度的 Boss 戰。發行商：芒果派對。",
+			en: "A Japanese-style, light musou ARPG in the vein of the SENRAN KAGURA series, with satisfying fights against crowds of enemies and some challenging boss battles. Published by Mango Party.",
+		}),
+		// 圖片待補：放到 public/assets/projects/salvebringer-ninja/cover.webp 後填入這裡
+		image: "",
+		category: byLang({ zh_TW: "遊戲", en: "Game" }),
+		techStack: [
+			"ARPG",
+			byLang({ zh_TW: "敵人 AI 群聚包圍", en: "Enemy crowd AI" }),
+			byLang({ zh_TW: "戰鬥體驗", en: "Combat feel" }),
+		],
+		status: "in-progress",
+		visitUrl: "https://store.steampowered.com/app/3953390/_/",
+		startDate: "2025-10-22",
+		featured: true,
+	},
+	{
 		id: "dreamstrikers",
 		title: "DreamStrikers",
 		description: byLang({
