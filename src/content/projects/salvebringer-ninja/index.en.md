@@ -38,8 +38,10 @@ Haruse, a young kunoichi, sneaks out of her ninja village for the first time. Wh
 
 <!-- Image to add: Haruse and Oboro character art, e.g. ./haruse.webp, ./oboro.webp -->
 
-- **Haruse:** a 20-year-old prodigy of ice ninjutsu, overprotected by the village chief, who has not yet passed the official ninja trial. A speed-type ninja, she wields swift wind ninjutsu for rapid, precise chains of slashes, and ice ninjutsu that controls enemies over a wide area.
-- **Oboro:** a 28-year-old jonin who is a master of social manipulation and is not shy about using her charm as a weapon. A power-type ninja, almost all of her moves can be greatly strengthened by charging, and she commands two opposing forces: fire and water ninjutsu.
+- **Haruse:** a 20-year-old prodigy of ice ninjutsu, overprotected by the village chief, who has not yet passed the official ninja trial.<br>
+  A speed-type ninja, she wields swift wind ninjutsu for rapid, precise chains of slashes, and ice ninjutsu that controls enemies over a wide area.
+- **Oboro:** a 28-year-old jonin who is a master of social manipulation and is not shy about using her charm as a weapon.<br>
+  A power-type ninja, almost all of her moves can be greatly strengthened by charging, and she commands two opposing forces: fire and water ninjutsu.
 
 ## My role
 
