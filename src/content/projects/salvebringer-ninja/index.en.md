@@ -1,4 +1,8 @@
+<div align="center">
+
 ![Salvebringer Ninjas](./capsule.webp)
+
+</div>
 
 An outbreak spreads, civilization crumbles, and humanity's last hope rests with an order of mysterious ninjas who have hidden from the world for decades: the Salvebringer Ninjas. Salvebringer Ninjas is a Japanese-style, light musou action ARPG in the vein of the SENRAN KAGURA series, pairing the thrill of cutting through crowds of enemies with boss fights that demand real attention.
 
