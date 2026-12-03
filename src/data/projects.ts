@@ -41,7 +41,7 @@ export const projectsData: Project[] = [
 			"Unreal Engine 5",
 			"C++",
 			"ARPG",
-			byLang({ zh_TW: "類無雙敵人AI", en: "Musou-style enemy AI" }),
+			byLang({ zh_TW: "敵人 AI 群聚", en: "Enemy crowd AI" }),
 			byLang({ zh_TW: "戰鬥體驗", en: "Combat feel" }),
 		],
 		status: "in-progress",
