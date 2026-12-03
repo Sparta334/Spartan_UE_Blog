@@ -48,6 +48,21 @@ Steam 頁面已上線，可以加入願望清單，也能透過 Playtest 試玩�
 - **敵人與主角的交互：** 設計敵人與主角之間的互動。
 - **遊戲引導：** 實作遊戲中的引導項目。
 
-<!-- 影片待補：敵人 AI 與戰鬥的實機畫面，檔名例如 ./combat.mp4 -->
+### 敵人 AI
+
+<div align="center">
+<video src="./enemy-ai.mp4" controls playsinline preload="metadata" width="100%"></video>
+<br><em>實機畫面：大群雜兵圍上玩家</em>
+</div>
+
+### 遊戲引導
+
+<div align="center">
+<video src="./guidance.mp4" controls playsinline preload="metadata" width="100%"></video>
+<br><em>實機畫面：目標導航點與小地圖上的敵人</em>
+</div>
+
+- **目標導航點：** 畫面上標出下一個目標的位置與距離，玩家不用打開地圖也知道該往哪裡走。
+- **小地圖敵人：** 敵人會顯示在小地圖上，玩家可以先掌握敵群的位置，再決定怎麼切入。
 
 <!-- 圖片待補：遊戲截圖，檔名例如 ./screenshot-1.webp、./screenshot-2.webp -->

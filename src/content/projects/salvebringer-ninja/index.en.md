@@ -48,6 +48,21 @@ I am the assistant programmer on the project, mainly responsible for:
 - **Enemy and player interaction:** designing how enemies and the player character interact.
 - **Tutorials:** implementing the in-game guidance.
 
-<!-- Video to add: gameplay of enemy AI and combat, e.g. ./combat.mp4 -->
+### Enemy AI
+
+<div align="center">
+<video src="./enemy-ai.mp4" controls playsinline preload="metadata" width="100%"></video>
+<br><em>Gameplay: a crowd of enemies closing in on the player</em>
+</div>
+
+### Tutorials and guidance
+
+<div align="center">
+<video src="./guidance.mp4" controls playsinline preload="metadata" width="100%"></video>
+<br><em>Gameplay: the objective marker and enemies on the minimap</em>
+</div>
+
+- **Objective marker:** an on-screen marker shows where the next objective is and how far away, so the player knows where to go without opening the map.
+- **Enemies on the minimap:** enemies show up on the minimap, so the player can see where a crowd is before deciding how to go in.
 
 <!-- Images to add: game screenshots, e.g. ./screenshot-1.webp, ./screenshot-2.webp -->
