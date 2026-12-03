@@ -35,8 +35,7 @@ export const projectsData: Project[] = [
 				"日式和風輕無雙 ARPG，玩法風格類似《閃亂神樂》系列，有爽快的雜兵戰，也有些許強度的 Boss 戰。發行商：芒果派對。",
 			en: "A Japanese-style, light musou ARPG in the vein of the SENRAN KAGURA series, with satisfying fights against crowds of enemies and some challenging boss battles. Published by Mango Party.",
 		}),
-		// 圖片待補：放到 public/assets/projects/salvebringer-ninja/cover.webp 後填入這裡
-		image: "",
+		image: "assets/projects/salvebringer-ninja/cover.webp",
 		category: byLang({ zh_TW: "遊戲", en: "Game" }),
 		techStack: [
 			"ARPG",
