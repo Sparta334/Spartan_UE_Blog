@@ -44,6 +44,7 @@ This is a company project, so this section lists only what I am responsible for,
 I am the assistant programmer on the project, mainly responsible for:
 
 - **Enemy AI:** enemy behavior, such as crowds of enemies surrounding the player.
+- **Enemy abilities:** building enemy skills with GAS (the Gameplay Ability System).
 - **Combat tuning tools:** designing the tools used to tune the combat experience.
 - **Enemy and player interaction:** designing how enemies and the player character interact.
 - **Tutorials:** implementing the in-game guidance.
