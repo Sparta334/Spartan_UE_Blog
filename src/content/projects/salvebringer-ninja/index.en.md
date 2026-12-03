@@ -38,20 +38,21 @@ Haruse, a young kunoichi, sneaks out of her ninja village for the first time. Wh
 
 <!-- Image to add: Haruse and Oboro character art, e.g. ./haruse.webp, ./oboro.webp -->
 
-- **Haruse:** a 20-year-old prodigy of ice ninjutsu, overprotected by the village chief, who has not yet passed the official ninja trial.
-- **Oboro:** a 28-year-old jonin who is a master of social manipulation and is not shy about using her charm as a weapon.
+- **Haruse:** a 20-year-old prodigy of ice ninjutsu, overprotected by the village chief, who has not yet passed the official ninja trial. A speed-type ninja, she wields swift wind ninjutsu for rapid, precise chains of slashes, and ice ninjutsu that controls enemies over a wide area.
+- **Oboro:** a 28-year-old jonin who is a master of social manipulation and is not shy about using her charm as a weapon. A power-type ninja, almost all of her moves can be greatly strengthened by charging, and she commands two opposing forces: fire and water ninjutsu.
 
 ## My role
 
-This is a company project, so this section lists only what I am responsible for, not internal code or architecture.
+This section lists only what I am responsible for, not internal code or architecture.
 
 I am the assistant programmer on the project, mainly responsible for:
 
 - **Enemy AI:** enemy behavior, such as crowds of enemies surrounding the player.
 - **Enemy abilities:** building enemy skills with GAS (the Gameplay Ability System).
-- **Combat tuning tools:** designing the tools used to tune the combat experience.
-- **Enemy and player interaction:** designing lock-on, player turning, camera work for enemy special moves and similar interactions, plus the workflow and interfaces that level designers use to set them up.
+- **Combat tuning tools:** designing debug tools for tuning the combat experience, cutting the time spent replaying the game flow during repeated fine-tuning.
+- **Enemy and player interaction:** designing attack snapping and lock-on, player turning, camera work for enemy special moves and similar interactions, plus the workflow and interfaces that level designers use to set them up.
 - **Tutorials:** implementing the in-game guidance.
+- **Post-launch maintenance:** quickly applying the tweaks and suggestions collected after playtests.
 
 ### Enemy AI
 
@@ -79,7 +80,7 @@ I am the assistant programmer on the project, mainly responsible for:
 <br><em>Gameplay: the objective marker and enemies on the minimap</em>
 </div>
 
-- **Objective marker:** an on-screen marker shows where the next objective is and how far away, so the player knows where to go without opening the map.
-- **Enemies on the minimap:** enemies show up on the minimap, so the player can see where a crowd is before deciding how to go in.
+- **Objective marker:** an on-screen marker shows where the next objective is and how far away, guiding the player.
+- **Enemies on the minimap:** enemy markers show on the minimap in real time, so the player is never unsure whether any enemies are left.
 
 <!-- Images to add: game screenshots, e.g. ./screenshot-1.webp, ./screenshot-2.webp -->
