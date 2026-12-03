@@ -46,7 +46,7 @@ I am the assistant programmer on the project, mainly responsible for:
 - **Enemy AI:** enemy behavior, such as crowds of enemies surrounding the player.
 - **Enemy abilities:** building enemy skills with GAS (the Gameplay Ability System).
 - **Combat tuning tools:** designing the tools used to tune the combat experience.
-- **Enemy and player interaction:** designing how enemies and the player character interact.
+- **Enemy and player interaction:** designing lock-on, player turning, camera work for enemy special moves and similar interactions, plus the workflow and interfaces that level designers use to set them up.
 - **Tutorials:** implementing the in-game guidance.
 
 ### Enemy AI
@@ -55,6 +55,18 @@ I am the assistant programmer on the project, mainly responsible for:
 <video src="./enemy-ai.mp4" controls playsinline preload="metadata" width="100%"></video>
 <br><em>Gameplay: a crowd of enemies closing in on the player</em>
 </div>
+
+### Enemy and player interaction
+
+<div align="center">
+<video src="./interaction.mp4" controls playsinline preload="metadata" width="100%"></video>
+<br><em>Gameplay: lock-on and special moves in the fight against the boss Tengu</em>
+</div>
+
+- **Lock-on:** the player can lock onto an enemy, the target is marked on screen, and the player can stay focused on the opponent in front of them.
+- **Player turning:** the character turns toward the enemy when attacking, so attacks land on the target.
+- **Camera work for enemy special moves:** when an enemy uses a special move, the camera follows the action so the player can read the move and react.
+- **Workflow and interfaces for level designers:** these interactions are packaged into a set workflow and interfaces that level designers use directly to set them up in levels.
 
 ### Tutorials and guidance
 
