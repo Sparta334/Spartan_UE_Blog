@@ -1,7 +1,7 @@
 {
-	"updatedAt": "2026-12-17T01:15:14.540Z",
+	"updatedAt": "2026-12-17T23:17:53.099Z",
 	"owned": 243,
-	"checked": 264,
+	"checked": 261,
 	"perfect": 31,
 	"perfectAppIds": [
 		108710,
@@ -38,11 +38,7 @@
 	],
 	"failedAppIds": [
 		3716600,
-		3824660,
-		480490,
-		775500,
-		387290,
-		524220
+		3824660
 	],
 	"keptPreviousData": false
 }
