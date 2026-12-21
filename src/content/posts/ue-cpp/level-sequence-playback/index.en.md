@@ -1,5 +1,5 @@
 ---
-title: "A Small LevelSequence Playback System: Handles, Binding Overrides and Skippable Cutscenes (with Skill)"
+title: "A Small LevelSequence Playback System: Handles, Binding Overrides and Skippable Cutscenes (with AI Skill)"
 published: 2026-12-21
 description: "One WorldSubsystem handles cutscene playback: it returns a Handle, plays at any origin, swaps Sequence bindings for runtime Actors before playback, lets the player skip cutscenes, and switches input while a cutscene runs. Packaged as a standalone plugin: drop it into Plugins and go."
 tags: [UE5, C++, Sequencer, SystemDesign]
