@@ -1,5 +1,5 @@
 ---
-title: "LevelSequence 播放小系統：Handle 管理、綁定覆寫與可跳過過場"
+title: "LevelSequence 播放小系統：Handle 管理、綁定覆寫與可跳過過場（附 AI Skill）"
 published: 2026-12-21
 description: "一個 WorldSubsystem 包辦過場播放：回傳 Handle、指定播放原點、播放前把 Sequence 綁定換成執行期的 Actor、玩家按鍵跳過過場，以及過場期間自動切換輸入。整理成獨立插件，丟進 Plugins 就能用。"
 tags: [UE5, C++, Sequencer, SystemDesign]
