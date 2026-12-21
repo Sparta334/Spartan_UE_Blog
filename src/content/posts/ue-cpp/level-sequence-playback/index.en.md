@@ -11,7 +11,6 @@ draft: false
 > This post only covers how to use each function. The full source is at the end.
 > ⚠️ Everything here was implemented on **UE 5.8**. Other engine versions may behave differently.
 
-> 🚧 **TODO (draft marker)**: blocks starting with "🚧 TODO" are screenshots still to be added. Delete each block once its content is in.
 
 ---
 
@@ -29,7 +28,7 @@ draft: false
 
 All nodes live under the **LevelSequencePlayback** category. Get the subsystem with `Get LevelSequencePlaybackSubsystem`, then call them.
 
-> 🚧 **TODO (screenshot)**: right-click in a Blueprint, search `LevelSequencePlayback` and expand the category. Suggested file name `bp_node_list.webp`.
+![Node list](./bp_node_list.webp "Right-click search for LevelSequencePlayback: every function, the OnSequenceFinished bind nodes, and Get LevelSequencePlaybackSubsystem")
 
 ---
 
@@ -60,7 +59,7 @@ With neither set, playing a cutscene never touches player input. The system only
 
 Plays a cutscene and returns a **Handle** (`int32`) used for stopping and querying it later. Returns `0` on failure (null Sequence, invalid World).
 
-> 🚧 **TODO (screenshot)**: the `PlayLevelSequence` node with all pins expanded. Suggested file name `bp_play.webp`.
+![PlayLevelSequence node](./bp_play.webp "All parameters of the PlayLevelSequence node")
 
 | Parameter | Meaning |
 |---|---|
@@ -74,7 +73,7 @@ Plays a cutscene and returns a **Handle** (`int32`) used for stopping and queryi
 
 **OriginTransform**: author the cutscene around the world origin in Sequencer, then pass the trigger's Transform (say, where the boss stands) at runtime and the whole cutscene plays there.
 
-> 🚧 **TODO (screenshot)**: the triggering Actor's `Get Actor Transform` wired into `OriginTransform`. Suggested file name `bp_play_origin.webp`.
+![OriginTransform example](./bp_play_origin.webp "The triggering Actor's Transform wired into OriginTransform, so the cutscene plays there")
 
 **`bPauseAtEnd`**: when checked, the cutscene holds on its last frame instead of being destroyed. `OnSequenceFinished` still fires, and you call `StopLevelSequence` yourself afterwards. Handy when the cutscene camera has to finish blending back to gameplay first.
 
@@ -87,11 +86,17 @@ A Sequence asset is bound to preview Actors from the level it was authored in. A
 | `TagOverrides` | Add a Tag to the binding in Sequencer (right-click → Tags). Callers only need the tag name. One tag can bind several Actors |
 | `BindingIDOverrides` | Pick a binding straight from the Sequence with the `Get Sequence Binding` node, no tag needed |
 
-> 🚧 **TODO (screenshot)**: the Tags setting of a binding in Sequencer (for example `Player`). Suggested file name `sequencer_binding_tag.webp`.
+For `TagOverrides`, first add a Tag to the binding in Sequencer:
 
-> 🚧 **TODO (screenshot)**: `Make LevelSequenceTagOverride` (BindingTag = `Player`, Actors = `Get Player Character`) wired into `TagOverrides`. Suggested file name `bp_tag_override.webp`.
+![Binding Tag setup](./sequencer_binding_tag.webp "Right-click a binding in Sequencer → Tags and add the tag Camera")
 
-> 🚧 **TODO (screenshot)**: `Get Sequence Binding` → `Make LevelSequenceBindingIDOverride` → `BindingIDOverrides`. Suggested file name `bp_binding_id_override.webp`.
+Then, when playing, use `Make LevelSequenceTagOverride` to give the Tag and the Actors to bind:
+
+![TagOverrides example](./bp_tag_override.webp "BindingTag set to Camera; Actors holds the Actors to bind (left empty here = bind to nothing)")
+
+For `BindingIDOverrides`, pick the binding directly with `Get Sequence Binding`:
+
+![BindingIDOverrides example](./bp_binding_id_override.webp "Get Sequence Binding picks SK_amalia from the Sequence and swaps in the player character")
 
 ---
 
@@ -105,7 +110,7 @@ Skips every playing cutscene with `bCanSkip = true` and returns how many it skip
 
 What `SkipToEndTime` is for: the last second or so of a cutscene is usually the camera blending back to gameplay. Set it to something like `1.0` and a skip keeps that tail instead of hard-cutting.
 
-> 🚧 **TODO (screenshot)**: the cutscene IMC's "skip" Input Action event → `SkipSkippableSequences`. Suggested file name `bp_skip.webp`.
+![Skipping cutscenes](./bp_skip.webp "Call SkipSkippableSequences on the subsystem, usually from the cutscene IMC's "skip" Input Action")
 
 ---
 
@@ -118,7 +123,7 @@ What `SkipToEndTime` is for: the last second or so of a cutscene is usually the 
 
 The subsystem calls `StopAll` on its own when the World ends or the level changes.
 
-> 🚧 **TODO (screenshot)**: the `StopLevelSequence` and `StopAll` nodes. Suggested file name `bp_stop.webp`.
+![Stopping cutscenes](./bp_stop.webp "StopLevelSequence takes a Handle; StopAll takes nothing")
 
 ---
 
@@ -129,7 +134,7 @@ The subsystem calls `StopAll` on its own when the World ends or the level change
 | `IsPlaying(Handle)` | Whether that Handle's cutscene is playing |
 | `GetSequencePlayer(Handle)` | Gets the engine's `ULevelSequencePlayer` to pause, change play rate or read the current time. Returns None for an invalid Handle |
 
-> 🚧 **TODO (screenshot)**: the `IsPlaying` and `GetSequencePlayer` nodes (a `Pause` call works as the example). Suggested file name `bp_query.webp`.
+![Querying a Handle](./bp_query.webp "Use the Handle returned by PlayLevelSequence to call IsPlaying, get the Sequence Player, or stop it")
 
 ---
 
@@ -144,7 +149,9 @@ Broadcast when a cutscene finishes, with its Handle. Compare the Handle to tell 
 | `bPauseAtEnd` holding the last frame | ✅ (not destroyed, Stop it yourself) |
 | `StopLevelSequence` / `StopAll` | ❌ |
 
-> 🚧 **TODO (screenshot)**: store the returned Handle in a variable, `Bind Event to OnSequenceFinished`, compare the Handle in the event and continue the game flow. Suggested file name `bp_on_finished.webp`.
+If you only care about one cutscene, you can also take its Player with `GetSequencePlayer` and bind its `On Finished` directly, so the event doesn't need to compare Handles:
+
+![Binding the finished event](./bp_on_finished.webp "GetSequencePlayer returns this cutscene's Player; bind its On Finished directly")
 
 ---
 

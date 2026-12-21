@@ -11,7 +11,6 @@ draft: false
 > 本文只介紹各函式怎麼用；完整程式碼附在文末。
 > ⚠️ 以下內容是在 **UE 5.8** 上實作的，其他版本的引擎行為可能有改變。
 
-> 🚧 **TODO（草稿標記）**：文中以「🚧 TODO」開頭的區塊是待補的截圖，補上後刪除該區塊即可。
 
 ---
 
@@ -29,7 +28,7 @@ draft: false
 
 所有節點都在藍圖的 **LevelSequencePlayback** 分類下，先用 `Get LevelSequencePlaybackSubsystem` 取得 Subsystem 再呼叫。
 
-> 🚧 **TODO（截圖）**：在藍圖右鍵搜尋 `LevelSequencePlayback`，展開分類後的節點清單。建議檔名 `bp_node_list.webp`。
+![節點清單](./bp_node_list.webp "藍圖右鍵搜尋 LevelSequencePlayback：所有函式與 OnSequenceFinished 的綁定節點，以及 Get LevelSequencePlaybackSubsystem")
 
 ---
 
@@ -60,7 +59,7 @@ CinematicMappingPriority=20
 
 播放一段過場並回傳 **Handle**（`int32`），之後停止、查詢都用這個 Handle。失敗（Sequence 為空、World 無效）回傳 `0`。
 
-> 🚧 **TODO（截圖）**：`PlayLevelSequence` 節點，展開所有參數。建議檔名 `bp_play.webp`。
+![PlayLevelSequence 節點](./bp_play.webp "PlayLevelSequence 節點的所有參數")
 
 | 參數 | 說明 |
 |---|---|
@@ -74,7 +73,7 @@ CinematicMappingPriority=20
 
 **OriginTransform**：在 Sequencer 裡以世界原點製作過場，執行時傳入觸發點（例如 Boss 所在位置）的 Transform，整段過場就會搬到那裡播放。
 
-> 🚧 **TODO（截圖）**：用觸發的 Actor 的 `Get Actor Transform` 接到 `OriginTransform` 的範例。建議檔名 `bp_play_origin.webp`。
+![OriginTransform 範例](./bp_play_origin.webp "把觸發 Actor 的 Transform 接到 OriginTransform，過場就在這個位置播放")
 
 **`bPauseAtEnd`**：勾選後播完會停在最後一格、不會自動銷毀，`OnSequenceFinished` 仍會廣播，之後要自己呼叫 `StopLevelSequence`。適合「過場鏡頭要等 Blend 回遊戲鏡頭後才結束」的情況。
 
@@ -87,11 +86,17 @@ Sequence 資產裡綁的是製作時關卡中的預覽 Actor，執行期要換�
 | `TagOverrides` | 在 Sequencer 的 Binding 上加 Tag（右鍵 → Tags），呼叫端只要知道 Tag 名稱。一個 Tag 可以綁多個 Actor |
 | `BindingIDOverrides` | 在藍圖用 `Get Sequence Binding` 節點直接選 Sequence 裡的某個綁定，不用另外加 Tag |
 
-> 🚧 **TODO（截圖）**：Sequencer 中 Binding 的 Tags 設定畫面（例如 `Player`）。建議檔名 `sequencer_binding_tag.webp`。
+使用 `TagOverrides` 時，先在 Sequencer 裡替 Binding 加上 Tag：
 
-> 🚧 **TODO（截圖）**：`Make LevelSequenceTagOverride`（BindingTag = `Player`，Actors = `Get Player Character`）接到 `TagOverrides` 的藍圖。建議檔名 `bp_tag_override.webp`。
+![Binding Tag 設定](./sequencer_binding_tag.webp "在 Sequencer 的 Binding 上按右鍵 → Tags，加上 Camera 這個 Tag")
 
-> 🚧 **TODO（截圖）**：`Get Sequence Binding` → `Make LevelSequenceBindingIDOverride` → `BindingIDOverrides` 的藍圖。建議檔名 `bp_binding_id_override.webp`。
+播放時用 `Make LevelSequenceTagOverride` 指定 Tag 與要綁定的 Actor：
+
+![TagOverrides 範例](./bp_tag_override.webp "BindingTag 填 Camera，Actors 放要綁定的 Actor（這裡留空 = 綁成空的）")
+
+使用 `BindingIDOverrides` 時，用 `Get Sequence Binding` 直接選綁定：
+
+![BindingIDOverrides 範例](./bp_binding_id_override.webp "用 Get Sequence Binding 選 Sequence 裡的 SK_amalia，換成玩家角色")
 
 ---
 
@@ -105,7 +110,7 @@ Sequence 資產裡綁的是製作時關卡中的預覽 Actor，執行期要換�
 
 `SkipToEndTime` 的用途：過場最後幾秒通常是鏡頭 Blend 回遊戲，設成 `1.0` 之類的值，跳過時就保留這段收尾，不會硬切。
 
-> 🚧 **TODO（截圖）**：過場用 IMC 的「跳過」Input Action 事件 → `SkipSkippableSequences` 的藍圖。建議檔名 `bp_skip.webp`。
+![跳過過場](./bp_skip.webp "從 Subsystem 呼叫 SkipSkippableSequences，通常接在過場 IMC 的「跳過」Input Action 上")
 
 ---
 
@@ -118,7 +123,7 @@ Sequence 資產裡綁的是製作時關卡中的預覽 Actor，執行期要換�
 
 切換關卡、World 結束時，Subsystem 會自動 `StopAll`。
 
-> 🚧 **TODO（截圖）**：`StopLevelSequence` 與 `StopAll` 節點。建議檔名 `bp_stop.webp`。
+![停止過場](./bp_stop.webp "StopLevelSequence 傳入 Handle；StopAll 不用參數")
 
 ---
 
@@ -129,7 +134,7 @@ Sequence 資產裡綁的是製作時關卡中的預覽 Actor，執行期要換�
 | `IsPlaying(Handle)` | Handle 對應的過場是否正在播放 |
 | `GetSequencePlayer(Handle)` | 取得原生的 `ULevelSequencePlayer`，需要暫停、改播放速率或讀目前時間時使用。Handle 無效回傳 None |
 
-> 🚧 **TODO（截圖）**：`IsPlaying` 與 `GetSequencePlayer` 節點（可接一個 `Pause` 當示範）。建議檔名 `bp_query.webp`。
+![查詢 Handle](./bp_query.webp "用 PlayLevelSequence 回傳的 Handle 查詢 IsPlaying、取得 Sequence Player 或停止")
 
 ---
 
@@ -144,7 +149,9 @@ Sequence 資產裡綁的是製作時關卡中的預覽 Actor，執行期要換�
 | `bPauseAtEnd` 停在最後一格 | ✅（不銷毀，需自己 Stop） |
 | `StopLevelSequence` / `StopAll` | ❌ |
 
-> 🚧 **TODO（截圖）**：播放時把回傳的 Handle 存成變數，`Bind Event to OnSequenceFinished`，事件內比對 Handle 後繼續遊戲流程的藍圖。建議檔名 `bp_on_finished.webp`。
+只關心某一段過場時，也可以用 `GetSequencePlayer` 取得那段的 Player，直接綁它的 `On Finished`，事件裡就不用比對 Handle：
+
+![綁定播完事件](./bp_on_finished.webp "用 GetSequencePlayer 取得這段過場的 Player，直接綁它的 On Finished")
 
 ---
 
