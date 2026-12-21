@@ -35,7 +35,7 @@ All nodes live under the **LevelSequencePlayback** category. Get the subsystem w
 
 ## Installation
 
-1. Put the `LevelSequencePlayback` folder in your project's `Plugins/`.
+1. Download [LevelSequencePlayback.zip](/downloads/LevelSequencePlayback.zip), unzip it and put the `LevelSequencePlayback` folder in your project's `Plugins/`.
 2. Regenerate project files and build. The plugin enables EnhancedInput for you.
 3. (Optional) To switch player input during cutscenes, add this to `Config/DefaultGame.ini`:
 
@@ -149,6 +149,8 @@ Broadcast when a cutscene finishes, with its Handle. Compare the Handle to tell 
 ---
 
 ## Full source
+
+> 📦 Download the plugin source: [LevelSequencePlayback.zip](/downloads/LevelSequencePlayback.zip)
 
 ### LevelSequencePlayback.uplugin
 

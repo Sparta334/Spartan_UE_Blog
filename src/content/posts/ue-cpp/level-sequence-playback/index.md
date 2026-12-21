@@ -35,7 +35,7 @@ draft: false
 
 ## 安裝
 
-1. 把 `LevelSequencePlayback` 資料夾放到專案的 `Plugins/` 底下。
+1. 下載 [LevelSequencePlayback.zip](/downloads/LevelSequencePlayback.zip)，解壓縮後把 `LevelSequencePlayback` 資料夾放到專案的 `Plugins/` 底下。
 2. 重新產生專案檔並編譯。插件會自動啟用 EnhancedInput。
 3. （選用）要在過場期間切換玩家輸入，在 `Config/DefaultGame.ini` 加上：
 
@@ -149,6 +149,8 @@ Sequence 資產裡綁的是製作時關卡中的預覽 Actor，執行期要換�
 ---
 
 ## 完整程式碼
+
+> 📦 插件原始碼打包下載：[LevelSequencePlayback.zip](/downloads/LevelSequencePlayback.zip)
 
 ### LevelSequencePlayback.uplugin
 
