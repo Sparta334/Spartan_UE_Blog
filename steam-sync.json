@@ -1,9 +1,10 @@
 {
-	"updatedAt": "2027-01-01T01:05:52.067Z",
-	"owned": 254,
-	"checked": 273,
-	"perfect": 31,
+	"updatedAt": "2027-01-02T01:01:49.200Z",
+	"owned": 296,
+	"checked": 315,
+	"perfect": 32,
 	"perfectAppIds": [
+		2333000,
 		3768760,
 		108710,
 		4115450,
